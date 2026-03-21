@@ -26,10 +26,12 @@ export default function Blog() {
     postsApi
       .list(page, 10, params)
       .then((res) => {
+        console.log('Posts API Response:', res);
         if (!cancelled) setData(res);
       })
       .catch((err) => {
-        if (!cancelled) setError(err.message || 'Failed to load posts');
+        console.error('Posts API Error:', err);
+        if (!cancelled) setError(err.error || err.message || 'Failed to load posts');
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
