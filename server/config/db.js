@@ -1,12 +1,9 @@
-const path = require('path');
 const { Pool } = require('pg');
 
-// Load .env from server directory so it works regardless of cwd
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
-
+// dotenv is already loaded in index.js, so just read from process.env
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
-  throw new Error('DATABASE_URL is not set in server/.env');
+  throw new Error('DATABASE_URL is not set. Please set it in your environment variables.');
 }
 
 const isLocalhost = /localhost|127\.0\.0\.1/.test(connectionString);
