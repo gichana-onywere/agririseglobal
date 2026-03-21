@@ -16,6 +16,29 @@ const TRANSITION_DURATION = 5000; // 5 seconds per image
 export default function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [loadedImages, setLoadedImages] = useState(new Set([0])); // Preload first image
+
+  // Preload images for faster display
+  useEffect(() => {
+    images.forEach((img) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = img;
+      document.head.appendChild(link);
+    });
+  }, []);
+
+  // Track which images have loaded
+  useEffect(() => {
+    images.forEach((img, idx) => {
+      const imageObj = new Image();
+      imageObj.onload = () => {
+        setLoadedImages((prev) => new Set([...prev, idx]));
+      };
+      imageObj.src = img;
+    });
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
