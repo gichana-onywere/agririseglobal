@@ -18,11 +18,23 @@ export default function Home() {
       .list(1, 6, params)
       .then((res) => {
         console.log('Posts API Response:', res);
-        if (!cancelled) setData(res);
+        if (!cancelled) {
+          // Ensure data structure is correct
+          const safeData = {
+            posts: res?.posts || [],
+            page: res?.page || 1,
+            totalPages: res?.totalPages || 0,
+            total: res?.total || 0,
+          };
+          setData(safeData);
+        }
       })
       .catch((err) => {
         console.error('Posts API Error:', err);
-        if (!cancelled) setError(err.error || err.message || 'Failed to load posts');
+        if (!cancelled) {
+          setError(err.error || err.message || 'Failed to load posts');
+          setData({ posts: [], page: 1, totalPages: 0, total: 0 });
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
